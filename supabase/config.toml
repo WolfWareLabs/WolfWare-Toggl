@@ -1,0 +1,23 @@
+[functions.invite-user]
+verify_jwt = false
+
+[functions.invite-validate]
+verify_jwt = false
+
+[functions.invite-accept]
+verify_jwt = false
+
+[functions.password-reset]
+verify_jwt = false
+
+[functions.deactivate-user]
+verify_jwt = false
+
+[functions.create-user]
+verify_jwt = false
+
+[functions.reactivate-user]
+verify_jwt = false
+
+[functions.export-pdf]
+verify_jwt = false

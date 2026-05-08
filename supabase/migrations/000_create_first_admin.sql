@@ -1,0 +1,32 @@
+-- First Admin User Creation Script
+-- 
+-- This script is for reference only. The first admin must be created manually via Supabase Dashboard.
+-- 
+-- Steps to create first admin:
+-- 1. Go to Supabase Dashboard → Authentication → Users
+-- 2. Click "Add User" → "Create new user"
+-- 3. Enter email and password (password must meet requirements: 8+ chars, uppercase, lowercase, number, special char)
+-- 4. Copy the user's UUID (id) from the users table
+-- 5. Run the INSERT statement below with the actual UUID and user details
+--
+-- Example SQL (replace USER_UUID_HERE with actual UUID from auth.users):
+--
+-- INSERT INTO public.profiles (
+--     id,
+--     email,
+--     first_name,
+--     last_name,
+--     role,
+--     timezone,
+--     is_active
+-- ) VALUES (
+--     'USER_UUID_HERE',  -- Replace with actual UUID from auth.users
+--     'admin@example.com',  -- Replace with admin email
+--     'Admin',
+--     'User',
+--     'admin',
+--     'Europe/Skopje',  -- Or your organization's timezone
+--     true
+-- );
+--
+-- After running this, the user will be able to log in and access admin features.

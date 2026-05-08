@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Galop Toggl",
+    "slug": "galop-toggl",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wolfwarelabs.galoptoggl.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.wolfwarelabs.galoptoggl.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f69788da-06a0-497b-ac1e-f0aca17bf355"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-asset"
+    ],
+    "owner": "niksa_dev",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/f69788da-06a0-497b-ac1e-f0aca17bf355"
+    }
+  }
+}
+

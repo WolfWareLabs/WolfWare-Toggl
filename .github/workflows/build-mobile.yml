@@ -1,0 +1,82 @@
+# Build and distribute mobile apps via EAS Build.
+# - development branch: builds dev APK (Android) + dev IPA (iOS) for internal testing
+# - main branch: builds production AAB + IPA and submits to stores
+# iOS credentials (distribution cert + provisioning profiles) stored on EAS servers
+name: Build Mobile
+
+on:
+  push:
+    branches: [development, main]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/**'
+      - '.github/workflows/build-mobile.yml'
+
+  # Allow manual trigger from GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Platform to build'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - ios
+          - android
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Expo and EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      # --- Development branch: internal testing builds ---
+
+      - name: Build Android (development)
+        if: github.ref == 'refs/heads/development' && (github.event.inputs.platform == 'android' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas build --platform android --profile development --non-interactive
+
+      - name: Build iOS (development)
+        if: github.ref == 'refs/heads/development' && (github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas build --platform ios --profile development --non-interactive
+
+      # --- Main branch: production builds + store submission ---
+
+      - name: Build Android (production)
+        if: github.ref == 'refs/heads/main' && (github.event.inputs.platform == 'android' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas build --platform android --profile production --non-interactive
+
+      - name: Build iOS (production)
+        if: github.ref == 'refs/heads/main' && (github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas build --platform ios --profile production --non-interactive
+
+      - name: Submit Android to Play Store (production)
+        if: github.ref == 'refs/heads/main' && (github.event.inputs.platform == 'android' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas submit --platform android --profile production --non-interactive
+
+      - name: Submit iOS to App Store (production)
+        if: github.ref == 'refs/heads/main' && (github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'all' || github.event.inputs.platform == '')
+        working-directory: apps/mobile
+        run: eas submit --platform ios --profile production --non-interactive
