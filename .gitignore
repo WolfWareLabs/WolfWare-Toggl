@@ -43,6 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 # IDE / Editor
+.cursor/
 .vscode/
 .idea/
 *.swp
@@ -56,6 +57,7 @@ next-env.d.ts
 
 # Supabase
 .supabase/
+supabase/.temp/
 
 # Expo / React Native
 .expo/
