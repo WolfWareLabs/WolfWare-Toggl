@@ -4,6 +4,11 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
+  preview: {
+    allowedHosts: [
+      'galopweb-production-39fa.up.railway.app',
+    ],
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
